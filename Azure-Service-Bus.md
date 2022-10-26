@@ -1,6 +1,6 @@
 
 
-### Créer un type de message
+# Créer un type de message
 
 Un message est une classe, ou un type enregistrement (conseillé). 
 
@@ -24,7 +24,7 @@ Il est également possible définir notre propre sujet à l’aide de l’attrib
 public record OrderSubmitted(int Id);
 ```
 
-### Publier un message
+# Publier un message
 
 Pour publier un message, on se sert d’un “publisher”. Une implementation d’un publisher pour Azure Service Bus est définit dans le package. 
 
@@ -74,7 +74,7 @@ public class MonController: Controller
 }
 ```
 
-### Consumer un message dans une Azure Function
+# Consumer un message dans une Azure Function
 
 Prérequis:
 
@@ -157,7 +157,7 @@ public class ServiceBusTopicTrigger1
 }
 ```
 
-### Requêtes et réponses
+# Requêtes et réponses
 
 Il est possible d’envoyer un message en attendant une réponse, pour ça on utilise la fonction:
 
@@ -179,7 +179,7 @@ await _publisher.RequestResponseAsync<MonTypeRequete, MonTypeReponse>(
 
 Le service utilise le pattern: Reply / Response en créant une queue de réponse temporaire et en partionant les messages à l’aide du champs: SessionId.
 
-### Répondre à un message
+# Répondre à un message
 
 Pour répondre depuis un consumer on peut implémenter l’interface:
 
@@ -193,7 +193,7 @@ public class MonConsumer: IAzureServiceBusConsumerWithContext<OrderSubmitted>
 }
 ```
 
-### Consumer un message depuis une Api ou un MVC
+# Consumer un message depuis une Api ou un MVC
 
 On utilise un IHostedService (service qui tourne en tâche de fond) pour récupérer les messages.
 On utilise les mêmes conceptes que pour les Functions, c'est à dire, les handlers et les consumers.
